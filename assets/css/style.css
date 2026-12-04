@@ -1,0 +1,369 @@
+/* ==========================================================================
+   LifeOS — Your Personal Life Operating System (Dark Obsidian & Emerald Slate)
+   ========================================================================== */
+
+:root {
+  --los-bg: #090d11;
+  --los-rail: #0d131a;
+  --los-card: #121a22;
+  --los-elevated: #18232e;
+
+  --los-text: #f3f6f9;
+  --los-text-sec: #c3ced9;
+  --los-muted: #7f8fa0;
+
+  --los-emerald: #10b981;
+  --los-emerald-soft: rgba(16, 185, 129, 0.14);
+  --los-cyan: #38bdf8;
+  --los-violet: #a78bfa;
+  --los-amber: #f59e0b;
+
+  --los-border: rgba(148, 163, 184, 0.13);
+  --los-border-glow: rgba(16, 185, 129, 0.34);
+
+  --los-font: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, sans-serif;
+}
+
+html[data-theme="emerald-slate"] {
+  --los-bg: #07120e;
+  --los-rail: #0b1a14;
+  --los-card: #10241c;
+  --los-elevated: #163026;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body.los-body {
+  margin: 0;
+  font-family: var(--los-font);
+  background-color: var(--los-bg);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.06), transparent 40%);
+  color: var(--los-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { margin: 0 0 0.45rem; line-height: 1.24; color: var(--los-text); }
+p { margin: 0 0 1rem; color: var(--los-muted); }
+a { color: inherit; text-decoration: none; }
+
+.los-shell { display: flex; min-height: 100vh; }
+
+/* Left Navigation Rail */
+.los-rail {
+  width: 224px; flex-shrink: 0;
+  background: var(--los-rail);
+  border-inline-end: 1px solid var(--los-border);
+  padding: 1.25rem 0.85rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  position: sticky; top: 0; height: 100vh; z-index: 70;
+}
+
+.los-rail-brand { display: flex; align-items: center; gap: 0.65rem; padding: 0.25rem 0.5rem; }
+.los-orb {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--los-emerald-soft); border: 1px solid var(--los-border-glow);
+  color: var(--los-emerald); display: grid; place-items: center;
+}
+.los-rail-brand strong { font-size: 1.15rem; letter-spacing: 0.02em; }
+
+.los-rail-nav { display: flex; flex-direction: column; gap: 0.22rem; overflow-y: auto; }
+.los-rail-nav a {
+  padding: 0.54rem 0.82rem; border-radius: 9px; font-size: 0.88rem; font-weight: 500;
+  color: var(--los-muted); transition: all 0.18s;
+}
+.los-rail-nav a:hover { background: var(--los-card); color: #fff; }
+.los-rail-nav a.active {
+  background: var(--los-emerald-soft); color: var(--los-emerald); font-weight: 700;
+  border-inline-start: 3px solid var(--los-emerald);
+}
+
+/* Main Workspace */
+.los-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.los-topbar {
+  height: 62px; padding: 0 1.75rem;
+  background: rgba(9, 13, 17, 0.88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--los-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  position: sticky; top: 0; z-index: 60;
+}
+.los-topbar-left, .los-topbar-right { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+
+.los-mobile-toggle { display: none; flex-direction: column; gap: 4px; background: var(--los-card); border: 1px solid var(--los-border); border-radius: 6px; padding: 7px; cursor: pointer; }
+.los-mobile-toggle span { width: 18px; height: 1.5px; background: #fff; }
+
+.los-clock-chip { font-family: monospace; font-size: 0.85rem; color: var(--los-text-sec); background: var(--los-card); padding: 0.28rem 0.7rem; border-radius: 999px; border: 1px solid var(--los-border); }
+.los-pill-btn { background: var(--los-card); border: 1px solid var(--los-border); color: var(--los-text-sec); padding: 0.32rem 0.78rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.los-pill-btn:hover { border-color: var(--los-emerald); color: #fff; }
+
+.los-user-chip { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--los-card); border: 1px solid var(--los-border-glow); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.los-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--los-emerald); }
+
+.los-notif-box { position: relative; }
+.los-notif-panel {
+  position: absolute; top: 118%; inset-inline-end: 0; width: 290px;
+  background: var(--los-elevated); border: 1px solid var(--los-border-glow); border-radius: 12px;
+  padding: 0.85rem; box-shadow: 0 18px 42px rgba(0,0,0,0.6); z-index: 90;
+}
+.los-notif-panel[hidden] { display: none; }
+.los-notif-row { padding: 0.48rem 0.65rem; background: var(--los-card); border-radius: 8px; font-size: 0.8rem; margin-bottom: 0.38rem; }
+
+/* Content & Cards */
+.los-content { padding: 1.75rem 2rem 3rem; flex-grow: 1; max-width: 1500px; width: 100%; margin: 0 auto; }
+.los-page-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.los-kicker { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--los-emerald); margin-bottom: 0.25rem; }
+
+.los-hero-panel, .los-card {
+  background: var(--los-card); border: 1px solid var(--los-border); border-radius: 16px; padding: 1.5rem;
+}
+.los-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+.los-preview-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.los-bento-mini { background: var(--los-elevated); border: 1px solid var(--los-border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; }
+.los-bento-mini small { font-size: 0.7rem; color: var(--los-muted); font-weight: 700; }
+.los-bento-mini span { font-size: 0.78rem; color: var(--los-text-sec); }
+
+.los-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
+.los-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+.los-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+
+.los-greeting-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(18, 26, 34, 0.95));
+  border: 1px solid var(--los-border-glow); border-radius: 16px; padding: 1.4rem 1.65rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;
+}
+
+.los-pomo-widget {
+  background: var(--los-elevated); border: 1px solid var(--los-border); border-radius: 12px;
+  padding: 0.75rem 1.1rem; display: flex; align-items: center; gap: 1rem;
+}
+.los-pomo-time { font-family: monospace; font-size: 1.5rem; font-weight: 800; color: #fff; }
+
+.los-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.los-card-head h3 { margin: 0; font-size: 1.02rem; }
+.los-link-sm { color: var(--los-emerald); font-size: 0.82rem; font-weight: 600; }
+
+/* Focus Ring Gauge */
+.los-focus-flex { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.los-ring-wrap { position: relative; width: 132px; height: 132px; }
+.los-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.los-ring-bg { fill: none; stroke: var(--los-elevated); stroke-width: 10; }
+.los-ring-fg { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+.los-ring-center { position: absolute; inset: 0; display: grid; place-items: center; }
+.los-ring-center strong { font-size: 1.65rem; }
+.los-focus-stats { display: flex; flex-direction: column; gap: 0.85rem; }
+.los-focus-stats small { display: block; font-size: 0.78rem; color: var(--los-muted); }
+.los-focus-stats strong { font-size: 1.15rem; }
+
+/* 7-Day Habit Grid Matrix */
+.los-habit-matrix { display: flex; flex-direction: column; gap: 0.65rem; }
+.los-hm-header, .los-hm-row {
+  display: grid; grid-template-columns: 1.6fr repeat(7, 28px); align-items: center; gap: 0.45rem;
+}
+.los-hm-header span { font-size: 0.72rem; color: var(--los-muted); text-align: center; font-weight: 700; }
+.los-hm-label { font-size: 0.84rem; color: var(--los-text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.los-hm-dot {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--los-border);
+  background: var(--los-elevated); cursor: pointer; margin: 0 auto; transition: all 0.2s;
+}
+.los-hm-dot.done {
+  background: var(--dot-col, #10b981); border-color: transparent;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+/* Priorities & Vision Board */
+.los-prio-list { display: flex; flex-direction: column; gap: 0.65rem; }
+.los-prio-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 0.9rem; background: var(--los-elevated); border-radius: 10px;
+}
+.los-prio-item.completed span { text-decoration: line-through; color: var(--los-muted); }
+.los-check-wrap { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; margin: 0; font-size: 0.88rem; }
+.los-check-wrap input { width: auto; accent-color: var(--los-emerald); }
+
+.los-prio-pill { font-size: 0.68rem; font-weight: 800; padding: 0.16rem 0.5rem; border-radius: 5px; }
+.prio-high { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
+.prio-medium { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+.prio-low { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+
+.los-vision-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.los-vision-tile { background: var(--los-elevated); border: 1px solid var(--los-border); border-radius: 11px; padding: 0.95rem; }
+.los-bar-track { width: 100%; height: 6px; background: var(--los-bg); border-radius: 999px; overflow: hidden; }
+.los-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); }
+.los-pill-emerald { background: var(--los-emerald-soft); color: var(--los-emerald); font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; }
+
+/* Calendar */
+.los-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45rem; }
+.los-cal-head { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--los-muted); padding: 0.4rem 0; }
+.los-cal-cell { min-height: 86px; background: var(--los-elevated); border: 1px solid var(--los-border); border-radius: 9px; padding: 0.5rem; }
+.los-cal-cell.today { border-color: var(--los-emerald); }
+.los-cal-cell.empty { background: transparent; border-color: transparent; }
+.los-cal-ev { font-size: 0.7rem; padding: 0.15rem 0.4rem; border-radius: 4px; margin-top: 0.25rem; background: var(--los-emerald-soft); color: #fff; }
+
+/* Buttons & Forms */
+.los-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-family: inherit; font-weight: 600; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: all 0.18s; }
+.los-btn-xs { padding: 0.34rem 0.7rem; font-size: 0.78rem; }
+.los-btn-block { width: 100%; }
+.los-btn-primary { background: var(--los-emerald); color: #05110c; font-weight: 700; }
+.los-btn-primary:hover { filter: brightness(1.08); }
+.los-btn-emerald { background: var(--los-emerald-soft); border-color: var(--los-border-glow); color: var(--los-emerald); }
+.los-btn-outline { background: var(--los-elevated); border-color: var(--los-border); color: var(--los-text); }
+.los-btn-outline:hover { border-color: var(--los-emerald); }
+
+.los-form-group { margin-bottom: 0.9rem; }
+.los-form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--los-text-sec); margin-bottom: 0.3rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], select, textarea {
+  width: 100%; font-family: inherit; font-size: 0.88rem;
+  background: var(--los-bg); color: #fff; border: 1px solid var(--los-border); border-radius: 8px; padding: 0.58rem 0.78rem;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--los-emerald); }
+input[type="range"] { width: 100%; accent-color: var(--los-emerald); }
+
+.los-center-box { display: grid; place-items: center; min-height: 75vh; }
+#dashFlowWaveCanvas { width: 100%; height: 190px; display: block; }
+
+/* Footer & Toast */
+.los-footer { padding: 1.25rem 2rem; border-top: 1px solid var(--los-border); font-size: 0.78rem; color: var(--los-muted); }
+.los-footer p { margin: 0; }
+
+.los-toast {
+  position: fixed; bottom: 1.25rem; right: 1.25rem; left: 1.25rem; max-width: 360px; margin: 0 auto;
+  background: var(--los-elevated); border: 1px solid var(--los-emerald); color: #fff;
+  padding: 0.8rem 1.15rem; border-radius: 8px; font-size: 0.86rem; text-align: center;
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s; z-index: 250;
+}
+.los-toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1024px) {
+  .los-hero-grid, .los-grid-2, .los-grid-3 { grid-template-columns: 1fr; }
+  .los-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .los-rail { position: fixed; inset-inline-start: -230px; transition: inset-inline-start 0.25s ease; }
+  .los-rail.open { inset-inline-start: 0; }
+  .los-mobile-toggle { display: flex; }
+  .los-content { padding: 1.25rem 1rem 2.5rem; }
+  .los-vision-grid-2, .los-grid-4, .los-form-row-2 { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   Auto-Rotating 8-Slide Welcoming Hero Carousel (Zero Arrows — Line Dots)
+   ========================================================================== */
+.los-welcome-hero {
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--los-border);
+}
+
+.los-hero-stage {
+  position: relative;
+  width: 100%;
+  height: 72vh;
+  min-height: 520px;
+  max-height: 740px;
+  overflow: hidden;
+  background: var(--los-bg);
+}
+
+.los-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.95s ease, visibility 0.95s;
+}
+.los-hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.los-slide-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 6s ease-out;
+}
+.los-hero-slide.active .los-slide-img {
+  transform: scale(1.08);
+}
+
+.los-slide-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(265deg, rgba(9, 13, 17, 0.35) 0%, rgba(9, 13, 17, 0.92) 100%);
+}
+html[dir="rtl"] .los-slide-scrim {
+  background: linear-gradient(95deg, rgba(9, 13, 17, 0.35) 0%, rgba(9, 13, 17, 0.92) 100%);
+}
+
+.los-slide-overlay {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.los-slide-copy {
+  max-width: 720px;
+}
+
+.los-slide-copy h1 {
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.9rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.los-slide-copy p {
+  font-size: 1.08rem;
+  color: var(--los-text-sec);
+  max-width: 56ch;
+}
+
+.los-btn-lg {
+  padding: 0.85rem 1.65rem;
+  font-size: 0.95rem;
+}
+
+.los-hero-dots {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.los-line-dot {
+  width: 24px;
+  height: 3px;
+  border: none;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.los-line-dot.active {
+  width: 44px;
+  background: var(--los-emerald);
+}
+
+@media (max-width: 768px) {
+  .los-hero-stage { height: 460px; min-height: 430px; }
+}
